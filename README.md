@@ -5,36 +5,36 @@
 </p>
 
 <p align="center">
-  A lightweight, <strong>native</strong> local agent session manager — Claude Code and Codex in one place.<br/>
+  A lightweight, <strong>native</strong> local agent session manager — Claude Code, Codex and Antigravity in one place.<br/>
   <a href="README.zh-CN.md">中文文档</a> · <a href="docs/">Docs (中文)</a>
 </p>
 
 ---
 
-ReSession brings local Claude Code and Codex sessions into one browser and search view. Resuming runs the corresponding native CLI in a real terminal.
+ReSession brings local Claude Code, Codex and Antigravity sessions into one browser and search view. Resuming runs the corresponding native CLI in a real terminal.
 
 ## Philosophy
 
-1. **Native sessions only** — ReSession reads Claude's `~/.claude/projects/` and Codex's `~/.codex/sessions/`, then resumes with the corresponding native CLI. No protocol proxying, no re-rendered TUI, no private session format.
+1. **Native sessions only** — ReSession reads Claude's `~/.claude/projects/`, Codex's `~/.codex/sessions/` and Antigravity's `~/.gemini/antigravity/`, then resumes with the corresponding native CLI. No protocol proxying, no re-rendered TUI, no private session format.
 2. **Thin shell** — proven wheels only: Tauri 2 (≈10 MB portable exe), xterm.js, portable-pty.
-3. **Agent-agnostic core** — Claude and Codex each have a `SessionProvider` adapter for their own format and commands.
+3. **Agent-agnostic core** — Claude, Codex and Antigravity each have a `SessionProvider` adapter for their own format and commands.
 
 ## Features
 
 - **Find** — every session across every project; fuzzy title search + full-text search over conversation content (debounced, cache-backed, highlighted)
 - **Replay** — read-only transcript rendering with markdown, code highlighting, collapsible tool calls and sidechain runs
-- **Resume** — one click opens an embedded terminal running native `claude --resume` or `codex resume`
+- **Resume** — one click opens an embedded terminal running native `claude --resume`, `codex resume` or `agy --conversation`
 - **Copy terminal text** — hold Option on macOS or Shift on Windows/Linux to select under mouse-reporting TUIs, then use the copy button or Cmd+C / Ctrl+Shift+C
 - **Parallel** — PTYs live in the backend keyed by session; switch away and back without killing anything; busy/idle dots show what's working
-- **Start** — choose Claude or Codex and start a session in any directory
+- **Start** — choose Claude, Codex or Antigravity and start a session in any directory
 - **Organize** — sessions grouped by project in a collapsible tree; archive noisy sessions to hide them, or trash finished Claude sessions (system trash, recoverable)
-- **Filter by agent and scope** — multi-select toggle chips at the top of the list (show/hide Claude and Codex independently), plus project and time-range dropdowns that compose freely; provider badges on session rows, running chips and search hits
+- **Filter by agent and scope** — multi-select toggle chips at the top of the list (show/hide Claude, Codex and Antigravity independently), plus project and time-range dropdowns that compose freely; provider badges on session rows, running chips and search hits
 - **Rename** — non-destructive aliases stored in ReSession's own config; native `/rename` titles are recognized too
 - **Portable** — single ~10 MB exe, statically linked CRT; only runtime dependencies are OS-shipped (WebView2, system UCRT)
 
 ## Status
 
-Claude and Codex are both shipped and used daily on Windows and macOS. v0.9.1 restores the UTF-8 locale fallback for new macOS terminal processes, fixing empty clipboard contents when ordinary dragging selects Chinese text in Claude's fullscreen mode. Close the old terminal and resume the session if it was already running. v0.9.0 added combined project/time filtering, per-provider accent colors and a new app icon, and moved agent-to-agent collaboration to the [tmux-agent](plugins/tmux-agent/) plugin. ReSession focuses on session search, replay and native resume. Deleting a Claude session moves its JSONL to the system trash; Codex's native session files are not touched by ReSession's delete for now.
+Claude and Codex are both shipped and used daily on Windows and macOS; v0.10.0-beta.1 adds local Antigravity session discovery, replay, full-text search and `agy` CLI resume. v0.9.1 restored the UTF-8 locale fallback for new macOS terminal processes, fixing empty clipboard contents when ordinary dragging selects Chinese text in Claude's fullscreen mode. v0.9.0 added combined project/time filtering, per-provider accent colors and a new app icon, and moved agent-to-agent collaboration to the [tmux-agent](plugins/tmux-agent/) plugin. ReSession focuses on session search, replay and native resume. Deleting a Claude session moves its JSONL to the system trash; Codex and Antigravity native session files are not touched by ReSession's delete for now.
 
 ## Install
 
@@ -87,7 +87,7 @@ Documentation is currently written in Chinese:
 |---|---|
 | [docs/design.md](docs/design.md) | Goals, non-goals, principles, UI layout |
 | [docs/architecture.md](docs/architecture.md) | Modules, `SessionProvider` trait, data flow, platform matrix, ConPTY field notes |
-| [docs/data-formats.md](docs/data-formats.md) | Observed Claude and Codex JSONL formats and the shared IR |
+| [docs/data-formats.md](docs/data-formats.md) | Observed Claude, Codex and Antigravity formats and the shared IR |
 | [docs/build.md](docs/build.md) | Build modes, prerequisites, pitfall log, artifact checklist |
 | [docs/roadmap.md](docs/roadmap.md) | Milestones and progress |
 

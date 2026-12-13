@@ -5,6 +5,11 @@
 
 ## Unreleased
 
+## v0.10.0-beta.1 — 2026-12-13
+
+- **新增**：Antigravity Provider——统一扫描 `~/.gemini/antigravity/` 与 `~/.gemini/antigravity-cli/` 本地会话（纯 Rust 解析摘要索引获取标题、工作区路径、Git 分支并过滤 subagent 子会话），支持完整转录只读回放、全文搜索、设置页 `agy` 路径覆盖，以及经 `agy --conversation <id>` / `agy` 原生恢复与新建会话
+- **新增**：Antigravity 筛选芯片、新建会话入口与靛蓝代表色徽标；PTY 启动时同步剥离宿主 `ANTIGRAVITY_*` 运行环境变量（保留 `ANTIGRAVITY_HOME`）
+
 ## v0.9.1 — 2026-11-19
 
 - **修复**：macOS 从 Finder/Dock 启动且缺少字符编码环境时，为新建或恢复的终端子进程补默认 UTF-8，避免 Claude 全屏模式普通拖选中文时自动复制为空。保留显式 locale；运行中的终端需重新恢复才生效。
