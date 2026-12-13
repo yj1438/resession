@@ -17,6 +17,7 @@ pub fn registry() -> Vec<Box<dyn SessionProvider>> {
     vec![
         Box::new(providers::claude::ClaudeProvider::default()),
         Box::new(providers::codex::CodexProvider::default()),
+        Box::new(providers::antigravity::AntigravityProvider::default()),
     ]
 }
 
@@ -27,4 +28,8 @@ pub fn set_claude_binary_override(path: Option<String>) {
 
 pub fn set_codex_binary_override(path: Option<String>) {
     providers::codex::set_binary_override(path);
+}
+
+pub fn set_antigravity_binary_override(path: Option<String>) {
+    providers::antigravity::set_binary_override(path);
 }

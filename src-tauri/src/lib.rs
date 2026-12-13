@@ -129,6 +129,7 @@ fn save_settings(
     settings: State<SettingsState>,
     claude_path: Option<String>,
     codex_path: Option<String>,
+    antigravity_path: Option<String>,
     busy_ms: u64,
 ) -> Result<Settings, String> {
     let mut s = settings.0.lock().unwrap();
@@ -142,10 +143,16 @@ fn save_settings(
         .map(str::trim)
         .filter(|p| !p.is_empty())
         .map(str::to_string);
+    s.antigravity_path = antigravity_path
+        .as_deref()
+        .map(str::trim)
+        .filter(|p| !p.is_empty())
+        .map(str::to_string);
     s.busy_ms = busy_ms.clamp(1000, 30000);
     s.save()?;
     session_core::set_claude_binary_override(s.claude_path.clone());
     session_core::set_codex_binary_override(s.codex_path.clone());
+    session_core::set_antigravity_binary_override(s.antigravity_path.clone());
     Ok(s.clone())
 }
 
@@ -190,7 +197,10 @@ fn delete_session(
     meta: SessionMeta,
 ) -> Result<(), String> {
     if !provider_for(&meta.provider)?.can_trash_native() {
-        return Err("Codex 原生会话请在 Codex 中删除；ReSession 暂不移动其索引文件".into());
+        return Err(format!(
+            "{} 原生会话维护了独立索引，请在原客户端中删除；ReSession 暂不移动其文件",
+            meta.provider
+        ));
     }
     // 注意锁的粒度：contains_key 检查与 has_live_new_at 各自短暂拿锁，
     // 不能在持有 map 锁的情况下调用会再次拿锁的辅助函数（Mutex 不可重入 = 死锁）
@@ -554,6 +564,7 @@ pub fn run() {
     let loaded = Settings::load();
     session_core::set_claude_binary_override(loaded.claude_path.clone());
     session_core::set_codex_binary_override(loaded.codex_path.clone());
+    session_core::set_antigravity_binary_override(loaded.antigravity_path.clone());
     // macOS GUI 启动 PATH 残缺：后台预热登录 shell 环境解析（最长 3s），
     // 避免首次"恢复/新会话"在同步命令里卡住主线程。非 macOS 立即返回。
     std::thread::spawn(session_core::platform::login_shell_path);

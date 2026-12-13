@@ -129,6 +129,7 @@ fn build_command(spec: &ResumeSpec) -> CommandBuilder {
         // CI / NO_COLOR：两者都会压掉 TUI 颜色
         if upper.starts_with("CLAUDE")
             || (upper.starts_with("CODEX_") && upper != "CODEX_HOME")
+            || (upper.starts_with("ANTIGRAVITY_") && upper != "ANTIGRAVITY_HOME")
             || upper == "CI"
             || upper == "NO_COLOR"
         {

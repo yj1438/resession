@@ -18,6 +18,7 @@ export default function SettingsPanel({
 }) {
   const [claudePath, setClaudePath] = useState(settings.claudePath ?? "");
   const [codexPath, setCodexPath] = useState(settings.codexPath ?? "");
+  const [antigravityPath, setAntigravityPath] = useState(settings.antigravityPath ?? "");
   const [busyMs, setBusyMs] = useState(String(settings.busyMs));
   const [aliases, setAliases] = useState(settings.aliases);
   const [settingsPath, setSettingsPath] = useState("");
@@ -77,6 +78,7 @@ export default function SettingsPanel({
       const s = await invoke<AppSettings>("save_settings", {
         claudePath: claudePath.trim() || null,
         codexPath: codexPath.trim() || null,
+        antigravityPath: antigravityPath.trim() || null,
         busyMs: Number(busyMs) || 4000,
       });
       onSaved(s);
@@ -135,6 +137,20 @@ export default function SettingsPanel({
                 : "例如 /Users/you/.local/bin/codex"
             }
             onChange={(e) => setCodexPath(e.target.value)}
+          />
+
+          <label className="set-label">
+            agy 可执行路径（Antigravity CLI；留空 = 自动探测 PATH 与常见安装位置）
+          </label>
+          <input
+            className="np-input full"
+            value={antigravityPath}
+            placeholder={
+              isWindows
+                ? "例如 C:\\Users\\you\\AppData\\Roaming\\npm\\agy.cmd"
+                : "例如 /Users/you/.local/bin/agy"
+            }
+            onChange={(e) => setAntigravityPath(e.target.value)}
           />
 
           <label className="set-label">

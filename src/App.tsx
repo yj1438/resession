@@ -41,6 +41,18 @@ const MOCK_SESSIONS: SessionMeta[] = [
     messageCount: 18,
     sourceFile: "C:\\Users\\you\\.codex\\sessions\\mock.jsonl",
   },
+  {
+    provider: "antigravity",
+    id: "c0f38550-6dc9-48ae-bf6c-6214896d9cdf",
+    cwd: "D:\\code\\my-app",
+    projectDir: "my-app",
+    title: "新增 Antigravity 会话 Provider 支持（mock）",
+    createdAt: "2026-12-13T03:20:00Z",
+    modifiedAt: "2026-12-13T03:35:00Z",
+    gitBranch: "feat/antigravity-provider",
+    messageCount: 12,
+    sourceFile: "C:\\Users\\you\\.gemini\\antigravity\\brain\\mock\\transcript_full.jsonl",
+  },
 ];
 
 interface PtyEvent {
@@ -561,7 +573,7 @@ export default function App() {
                     {busy ? "●" : "○"}
                   </span>
                   <span className="chip-project">{project}</span>
-                  <span className="provider-badge">{providerLabel(ptyProvider)}</span>
+                  <span className={`provider-badge ${ptyProvider}`}>{providerLabel(ptyProvider)}</span>
                   <span className="chip-label">{label}</span>
                 </button>
               );
@@ -654,7 +666,7 @@ export default function App() {
             <>
               <div className="session-bar">
                 <span className="session-bar-title">
-                  <span className="provider-badge">{providerLabel(selected.provider)}</span>{" "}
+                  <span className={`provider-badge ${selected.provider}`}>{providerLabel(selected.provider)}</span>{" "}
                   {selected.title ?? "(无标题)"}
                 </span>
                 <button

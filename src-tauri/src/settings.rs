@@ -28,6 +28,9 @@ pub struct Settings {
     /// codex 可执行路径覆盖（None = 自动探测）
     #[serde(default)]
     pub codex_path: Option<String>,
+    /// agy 可执行路径覆盖（None = 自动探测）
+    #[serde(default)]
+    pub antigravity_path: Option<String>,
     /// 忙闲判定阈值毫秒（输出静默超过视为空闲）
     #[serde(default = "default_busy_ms")]
     pub busy_ms: u64,
@@ -84,7 +87,17 @@ mod tests {
         let v = serde_json::to_value(&Settings::default()).unwrap();
         let mut keys: Vec<String> = v.as_object().unwrap().keys().cloned().collect();
         keys.sort();
-        assert_eq!(keys, ["aliases", "archived", "busyMs", "claudePath", "codexPath"]);
+        assert_eq!(
+            keys,
+            [
+                "aliases",
+                "antigravityPath",
+                "archived",
+                "busyMs",
+                "claudePath",
+                "codexPath"
+            ]
+        );
         for k in &keys {
             assert!(!k.contains('_'), "DTO key `{k}` 含蛇形命名");
         }
@@ -93,6 +106,7 @@ mod tests {
         assert_eq!(s.busy_ms, 4000); // default_busy_ms 生效
         assert_eq!(s.claude_path, None);
         assert_eq!(s.codex_path, None);
+        assert_eq!(s.antigravity_path, None);
         assert!(s.aliases.is_empty());
         assert!(s.archived.is_empty());
     }

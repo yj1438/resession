@@ -113,15 +113,18 @@ fn search_hit_keys_are_camel_case() {
     assert_no_snake(&v);
 }
 
-/// 两个本地 Agent 都应由统一 registry 暴露。
+/// 本地 Agent 都应由统一 registry 暴露。
 #[test]
 fn registry_nonempty() {
     let providers = session_core::registry();
     let names: Vec<&str> = providers.iter().map(|p| p.name()).collect();
     assert!(names.contains(&"claude"));
     assert!(names.contains(&"codex"));
+    assert!(names.contains(&"antigravity"));
     assert!(providers.iter().find(|p| p.name() == "claude").unwrap().can_trash_native());
-    let codex = providers.iter().find(|p| p.name() == "codex").unwrap();
-    assert!(!codex.can_trash_native());
-    assert!(!codex.can_prune_missing_metadata());
+    for readonly in ["codex", "antigravity"] {
+        let p = providers.iter().find(|p| p.name() == readonly).unwrap();
+        assert!(!p.can_trash_native());
+        assert!(!p.can_prune_missing_metadata());
+    }
 }

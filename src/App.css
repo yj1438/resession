@@ -13,13 +13,16 @@
   --accent-soft: rgba(88, 166, 255, 0.14);
   --accent-border: rgba(88, 166, 255, 0.5);
   --green: #23d18b;
-  /* Provider 代表色：Claude 陶土金（源自其图标）、Codex 银白；整体淡化以融入深色底 */
+  /* Provider 代表色：Claude 陶土金、Codex 银白、Antigravity 靛蓝；整体淡化以融入深色底 */
   --pv-claude: #d99a7a;
   --pv-claude-border: rgba(217, 119, 87, 0.45);
   --pv-claude-soft: rgba(217, 119, 87, 0.1);
   --pv-codex: #b9c4cd;
   --pv-codex-border: rgba(185, 196, 205, 0.38);
   --pv-codex-soft: rgba(185, 196, 205, 0.07);
+  --pv-antigravity: #9ab3f5;
+  --pv-antigravity-border: rgba(154, 179, 245, 0.42);
+  --pv-antigravity-soft: rgba(154, 179, 245, 0.09);
 }
 
 * {
@@ -129,6 +132,12 @@ body {
   color: var(--pv-codex);
   border-color: var(--pv-codex-border);
   background: var(--pv-codex-soft);
+}
+
+.provider-badge.antigravity {
+  color: var(--pv-antigravity);
+  border-color: var(--pv-antigravity-border);
+  background: var(--pv-antigravity-soft);
 }
 
 .main {
@@ -974,6 +983,12 @@ body.resizing-sidebar {
   color: var(--pv-codex);
 }
 
+.provider-choice-btn.selected.antigravity {
+  border-color: var(--pv-antigravity-border);
+  background: var(--pv-antigravity-soft);
+  color: var(--pv-antigravity);
+}
+
 .np-list li {
   display: flex;
   justify-content: space-between;
@@ -1340,6 +1355,7 @@ mark {
 /* Agent 多选过滤芯片（列表顶部） */
 .provider-chips {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   padding: 7px 12px 5px;
   border-bottom: 1px solid var(--border-soft);
@@ -1372,6 +1388,12 @@ mark {
   border-color: var(--pv-codex-border);
   background: var(--pv-codex-soft);
   color: var(--pv-codex);
+}
+
+.provider-chip.on.antigravity {
+  border-color: var(--pv-antigravity-border);
+  background: var(--pv-antigravity-soft);
+  color: var(--pv-antigravity);
 }
 
 .provider-chip.off {

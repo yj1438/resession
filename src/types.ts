@@ -55,5 +55,6 @@ export interface AppSettings {
   archived: string[];
   claudePath: string | null;
   codexPath: string | null;
+  antigravityPath: string | null;
   busyMs: number;
 }

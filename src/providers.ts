@@ -1,9 +1,10 @@
-export type ProviderName = "claude" | "codex";
+export type ProviderName = "claude" | "codex" | "antigravity";
 
 export const PROVIDERS: { value: ProviderName; label: string; canTrash: boolean }[] = [
   { value: "claude", label: "Claude", canTrash: true },
-  // Codex maintains a separate session index; moving rollout files alone leaves stale entries.
+  // Codex and Antigravity maintain separate session indexes; moving files alone leaves stale entries.
   { value: "codex", label: "Codex", canTrash: false },
+  { value: "antigravity", label: "Antigravity", canTrash: false },
 ];
 
 export function providerLabel(provider: string): string {
