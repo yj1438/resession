@@ -5,7 +5,7 @@
 
 ## Unreleased
 
-## v0.10.0-beta.1 — 2026-12-13
+## v0.10.0 — 2026-12-14
 
 - **新增**：Antigravity Provider——统一扫描 `~/.gemini/antigravity/` 与 `~/.gemini/antigravity-cli/` 本地会话（纯 Rust 解析摘要索引获取标题、工作区路径、Git 分支并过滤 subagent 子会话），支持完整转录只读回放、全文搜索、设置页 `agy` 路径覆盖，以及经 `agy --conversation <id>` / `agy` 原生恢复与新建会话
 - **新增**：Antigravity 筛选芯片、新建会话入口与靛蓝代表色徽标；PTY 启动时同步剥离宿主 `ANTIGRAVITY_*` 运行环境变量（保留 `ANTIGRAVITY_HOME`）

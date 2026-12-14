@@ -1,7 +1,7 @@
 # ReSession Roadmap
 
-> 更新日期：2026-12-13
-> 当前开发版本：`v0.10.0-beta.1`（新增 Antigravity Provider）
+> 更新日期：2026-12-14
+> 当前开发版本：`v0.10.0`（新增 Antigravity Provider）
 > 最近发布版本：见 [GitHub Releases](https://github.com/yj1438/resession/releases/latest)
 
 ## 产品定位

@@ -34,7 +34,7 @@ ReSession 统一浏览、搜索和回放本地 Claude Code、Codex 与 Antigravi
 
 ## 当前状态
 
-Claude 与 Codex 均已发布并在 Windows/macOS 日常使用；v0.10.0-beta.1 新增本地 Antigravity 会话发现、转录回放、全文搜索与 `agy` CLI 恢复支持。v0.9.1 为 macOS 新建的终端进程补回默认 UTF-8，修复 Claude 全屏模式普通拖选中文后剪贴板为空的问题。v0.9.0 新增项目/时间组合筛选、Provider 代表色与新图标，跨 Agent 协作改由 [tmux-agent](plugins/tmux-agent/) 插件承担。ReSession 专注会话搜索、回放与原生恢复。删除 Claude 会话会将其 JSONL 移入系统废纸篓；Codex 与 Antigravity 的原生会话文件暂时不受 ReSession 删除操作影响。
+Claude 与 Codex 均已发布并在 Windows/macOS 日常使用；v0.10.0 新增本地 Antigravity 会话发现、转录回放、全文搜索与 `agy` CLI 恢复支持。v0.9.1 为 macOS 新建的终端进程补回默认 UTF-8，修复 Claude 全屏模式普通拖选中文后剪贴板为空的问题。v0.9.0 新增项目/时间组合筛选、Provider 代表色与新图标，跨 Agent 协作改由 [tmux-agent](plugins/tmux-agent/) 插件承担。ReSession 专注会话搜索、回放与原生恢复。删除 Claude 会话会将其 JSONL 移入系统废纸篓；Codex 与 Antigravity 的原生会话文件暂时不受 ReSession 删除操作影响。
 
 ## 安装
 

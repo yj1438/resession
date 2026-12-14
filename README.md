@@ -34,7 +34,7 @@ ReSession brings local Claude Code, Codex and Antigravity sessions into one brow
 
 ## Status
 
-Claude and Codex are both shipped and used daily on Windows and macOS; v0.10.0-beta.1 adds local Antigravity session discovery, replay, full-text search and `agy` CLI resume. v0.9.1 restored the UTF-8 locale fallback for new macOS terminal processes, fixing empty clipboard contents when ordinary dragging selects Chinese text in Claude's fullscreen mode. v0.9.0 added combined project/time filtering, per-provider accent colors and a new app icon, and moved agent-to-agent collaboration to the [tmux-agent](plugins/tmux-agent/) plugin. ReSession focuses on session search, replay and native resume. Deleting a Claude session moves its JSONL to the system trash; Codex and Antigravity native session files are not touched by ReSession's delete for now.
+Claude and Codex are both shipped and used daily on Windows and macOS; v0.10.0 adds local Antigravity session discovery, replay, full-text search and `agy` CLI resume. v0.9.1 restored the UTF-8 locale fallback for new macOS terminal processes, fixing empty clipboard contents when ordinary dragging selects Chinese text in Claude's fullscreen mode. v0.9.0 added combined project/time filtering, per-provider accent colors and a new app icon, and moved agent-to-agent collaboration to the [tmux-agent](plugins/tmux-agent/) plugin. ReSession focuses on session search, replay and native resume. Deleting a Claude session moves its JSONL to the system trash; Codex and Antigravity native session files are not touched by ReSession's delete for now.
 
 ## Install
 
