@@ -1,0 +1,34 @@
+CHANGELOG.md
+  h_ae93fafac1f09f 8
+README.md
+  h_ae93fafac1f09f 37
+README.zh-CN.md
+  h_ae93fafac1f09f 37
+crates/session-core/Cargo.lock
+  h_ae93fafac1f09f 80
+crates/session-core/Cargo.toml
+  h_ae93fafac1f09f 3
+docs/roadmap.md
+  h_ae93fafac1f09f 3-4
+package-lock.json
+  h_ae93fafac1f09f 3,9
+package.json
+  h_ae93fafac1f09f 4
+src-tauri/Cargo.lock
+  h_ae93fafac1f09f 2633,2961
+src-tauri/Cargo.toml
+  h_ae93fafac1f09f 3
+src-tauri/tauri.conf.json
+  h_ae93fafac1f09f 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "eef12249d56bc5e7dd60262f619358fbdde63714",
+  "prompts": {},
+  "humans": {
+    "h_ae93fafac1f09f": {
+      "author": "沐瑜 <yj138290@antfin.com>"
+    }
+  }
+}
